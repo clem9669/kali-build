@@ -18,5 +18,8 @@
 - name: Install bat with Cargo
   command: "{{ ansible_env.HOME }}/.cargo/bin/cargo install bat"
 
+- name: Install scadaver with Cargo
+  command: "{{ ansible_env.HOME }}/.cargo/bin/cargo install scadaver"
+
 # - name: Install legba with Cargo
 #   command: "{{ ansible_env.HOME }}/.cargo/bin/cargo install legba"
