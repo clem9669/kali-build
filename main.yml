@@ -8,12 +8,12 @@
   #    https_proxy: http://proxy.example.com:8080
 
   vars:
-    install_mode: light
+    install_mode: full
     install_desktop: xfce
     install_terminal: qterminal
     install_docker: false
     install_ollama: false
-    install_keyboard_layout: fr
+    install_keyboard_layout: us
     install_keyboard_variant: ""
 
   roles:
@@ -43,8 +43,9 @@
     - role: "roles/configure-zsh"
     - role: "roles/install-tools"
     - role: gantsign.visual-studio-code
+      ignore_errors: true 
       users:
-        - username: "{{ ansible_user_id }}"
+        - username: "kali"
           visual_studio_code_extensions:
             - streetsidesoftware.code-spell-checker
             - wholroyd.jinja
