@@ -62,7 +62,26 @@
 - name: Save IPv6 iptables Rules
   shell: 'ip6tables-save > /etc/iptables/rules.v6'
   become: yes
+  
+- name: Ensure iptables-persistent is installed
+  ansible.builtin.apt:
+    name: iptables-persistent
+    state: present
+  become: true
+  
+- name: Check if netfilter-persistent unit exists
+  ansible.builtin.command: systemctl cat netfilter-persistent.service
+  register: netfilter_unit_check
+  changed_when: false
+  failed_when: false
 
+- name: Enable iptables-persistent service
+  ansible.builtin.systemd:
+    name: netfilter-persistent.service
+    enabled: yes
+  become: yes
+  when: netfilter_unit_check.rc == 0
+  
 - name: Enable iptables-persistent service
   shell: systemctl enable netfilter-persistent.service
   become: yes

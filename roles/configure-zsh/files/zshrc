@@ -191,7 +191,7 @@ fi
 ## ADDED
 
 ### Commands
-setxkbmap fr
+setxkbmap us
 fastfetch
 
 ### Alias

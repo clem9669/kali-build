@@ -35,7 +35,8 @@
   ansible.builtin.pip:
     name: "{{ item }}"
     state: present
-    break_system_packages: true
+    virtualenv: "/opt/kali-tools-venv"  
+    virtualenv_python: python3
   loop:
     - beautifulsoup4
     - capstone
