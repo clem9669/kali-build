@@ -5,7 +5,15 @@ IFS=$'\n\t'
 
 echo "[*] Installing linux basics"
 sudo apt-get update && sudo apt-get upgrade -y
-sudo apt-get install -y pipx curl git wget whiptail fastfetch ufw feh ca-certificates
+
+# Pre-seed the interactive prompts for iptables-persistent
+echo "iptables-persistent iptables-persistent/autosave_v4 boolean true" | sudo debconf-set-selections
+echo "iptables-persistent iptables-persistent/autosave_v6 boolean true" | sudo debconf-set-selections
+
+# Install base packages including iptables and iptables-persistent
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
+    pipx curl git wget whiptail fastfetch ufw feh ca-certificates \
+    iptables iptables-persistent
 
 echo "[*] Installing Pipx & Ansible"
 pipx install ansible --force --include-deps
