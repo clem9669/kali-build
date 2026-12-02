@@ -145,10 +145,10 @@
       aarch64: "linux-arm64"
       arm64: "linux-arm64"
     opengrep_release_arch_map:
-      x86_64: "manylinux_x86"
-      amd64: "manylinux_x86"
-      aarch64: "manylinux_aarch64"
-      arm64: "manylinux_aarch64"
+      x86_64: "linux_x86"
+      amd64: "linux_x86"
+      aarch64: "linux_aarch64"
+      arm64: "linux_aarch64"
 
 - name: Resolve architecture-specific release suffixes
   ansible.builtin.set_fact:

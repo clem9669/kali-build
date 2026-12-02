@@ -5,7 +5,8 @@
     dest: /etc/default/keyboard
     content: |
       XKBMODEL="pc105"
-      XKBLAYOUT="{{ install_keyboard_layout | default('fr') }}"
+      XKBLAYOUT="{{ install_keyboard_layout | default('us') }}"
       XKBVARIANT="{{ install_keyboard_variant | default('') }}"
       XKBOPTIONS=""
       BACKSPACE="guess"
+
