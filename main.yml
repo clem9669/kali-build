@@ -42,19 +42,33 @@
 
     - role: "roles/configure-zsh"
     - role: "roles/install-tools"
+    
+  
     - role: gantsign.visual-studio-code
-      ignore_errors: true 
       users:
         - username: "kali"
-          visual_studio_code_extensions:
-            - streetsidesoftware.code-spell-checker
-            - wholroyd.jinja
-            - esbenp.prettier-vscode
-            - ms-python.python
-            - snyk-security.snyk-vulnerability-scanner
-            - ms-azuretools.vscode-docker
 
     - role: "roles/configure-firefox"
     - role: "roles/configure-logging"
     - role: "roles/configure-hardening"
       when: install_mode == 'hard'
+
+  tasks:
+    - name: Install VS Code extensions (Bypass 'already installed' error)
+      ansible.builtin.command: "code --install-extension {{ item }} --force"
+      become: yes
+      become_user: "kali"
+      loop:
+        - streetsidesoftware.code-spell-checker
+        - wholroyd.jinja
+        - esbenp.prettier-vscode
+        - ms-python.python
+        - snyk-security.snyk-vulnerability-scanner
+        - ms-azuretools.vscode-docker
+      register: vscode_ext
+      # This tells Ansible: Fail ONLY if the error is NOT "already installed"
+      failed_when: >
+        vscode_ext.rc != 0 and 
+        'already installed' not in vscode_ext.stderr and 
+        'already installed' not in vscode_ext.stdout
+      changed_when: "'successfully installed' in vscode_ext.stdout or 'updated' in vscode_ext.stdout"
